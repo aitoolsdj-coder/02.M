@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>MAG – Paczki</title>
+    <meta name="description" content="Warehouse intake logging app">
+    <meta name="theme-color" content="#1a1b1e">
+    
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="assets/icon-192.png">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Views -->
+        <main class="views-container">
+            <!-- View: New Package -->
+            <section id="view-new" class="view active">
+                <header class="view-header">
+                    <h1>Nowa Paczka</h1>
+                </header>
+                <div class="view-content">
+                    <div class="card form-card">
+                        <div class="form-group photo-group">
+                            <label for="package-photo" class="photo-input-label">
+                                <div class="icon-camera">📷</div>
+                                <span>Zrób zdjęcie lub wybierz</span>
+                                <input type="file" id="package-photo" accept="image/*" capture="environment">
+                            </label>
+                            <div id="photo-preview" class="hidden">
+                                <img src="" alt="Podgląd">
+                                <button type="button" id="btn-retake" class="btn-icon">✕</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="package-desc">Opis paczki</label>
+                            <textarea id="package-desc" rows="3" placeholder="Wpisz opis zawartości..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Dodane przez</label>
+                            <div id="user-display" class="readonly-field">—</div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" id="btn-reset" class="btn btn-secondary">Reset</button>
+                            <button type="button" id="btn-submit" class="btn btn-primary">Wyślij</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- View: History (Outbox) -->
+            <section id="view-history" class="view">
+                <header class="view-header">
+                    <h1>Historia</h1>
+                    <div class="header-actions">
+                        <button id="btn-filter-all" class="filter-chip active">Wszystkie</button>
+                        <button id="btn-filter-failed" class="filter-chip">Błędy</button>
+                    </div>
+                </header>
+                <div class="view-content" id="history-list">
+                    <!-- History Items Injected Here -->
+                    <div class="empty-state">Brak wpisów</div>
+                </div>
+            </section>
+
+            <!-- View: Settings -->
+            <section id="view-settings" class="view">
+                <header class="view-header">
+                    <h1>Ustawienia</h1>
+                </header>
+                <div class="view-content">
+                    <div class="card settings-card">
+                        <h2>Webhooki n8n</h2>
+                        <div class="form-group">
+                            <label for="set-webhook-photo">URL Zdjęcia (Photo)</label>
+                            <input type="url" id="set-webhook-photo" placeholder="https://...">
+                        </div>
+                        <div class="form-group">
+                            <label for="set-webhook-data">URL Danych (Data)</label>
+                            <input type="url" id="set-webhook-data" placeholder="https://...">
+                        </div>
+                        <div class="form-group">
+                            <label for="set-api-key">API Key Header (Opcjonalny)</label>
+                            <input type="password" id="set-api-key" placeholder="X-API-KEY value">
+                        </div>
+                    </div>
+
+                    <div class="card settings-card">
+                        <h2>Profil</h2>
+                        <div class="form-group">
+                            <label for="set-user-name">Twoje Imię i Nazwisko</label>
+                            <input type="text" id="set-user-name" placeholder="np. Jan Kowalski">
+                        </div>
+                    </div>
+
+                    <div class="card settings-card">
+                        <h2>Diagnostyka</h2>
+                        <button id="btn-test-submission" class="btn btn-outline">Wyślij zgłoszenie testowe</button>
+                        <div id="test-output" class="console-output hidden"></div>
+                    </div>
+                    
+                    <div class="app-version">v2.0.0 (Offline Capable)</div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-target="view-new">
+                <span class="icon">📦</span>
+                <span class="label">Nowa</span>
+            </button>
+            <button class="nav-item" data-target="view-history">
+                <span class="icon">📋</span>
+                <span class="label">Historia</span>
+            </button>
+            <button class="nav-item" data-target="view-settings">
+                <span class="icon">⚙️</span>
+                <span class="label">Ustawienia</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Application Logic -->
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
